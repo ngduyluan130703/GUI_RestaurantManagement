@@ -1,0 +1,9 @@
+Vẽ các loại sơ đồ/mô hình/biểu đồ sau:
+- Sequence + Collaboration (tuần tự + cộng tác)
+- State (trạng thái)
+- Sơ đồ lớp mức thiết kế (theo từng nghiệp vụ)
+Phân công
+- Luân: Mua vé, Gọi món thêm
+- Tân: Nhận bàn
+- Danh: Đặt bàn, Xử lý quỵt
+- Cường: Trả bàn, Xử lý no-show

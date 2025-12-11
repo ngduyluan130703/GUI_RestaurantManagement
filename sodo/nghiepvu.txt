@@ -1,0 +1,69 @@
+quản lý nhà hàng 
+//nghiệp vụ thiết yếu
+I đặt bàn
+II đặt món
+III trả bàn
+IV thanh toán
+//nghiệp vụ có thể có
+V quản lý kho
+VI quản lý món/nguyên lieu
+VII dự đoán nguyên liệu sẽ cần theo ngày (AI)
+VIII quản lý khách hàng
+
+I.1 Đặt trước
+	1.Khách hàng đăng nhập vào App (Tài khoản loại Khách hàng)
+	2.Khách hàng chọn tính năng đặt trước
+	3.Khách hàng chọn ngày giờ muốn đặt
+	4.App show khách hàng bàn trống 
+	5.Khách hàng chọn bàn
+	6.Khách hàng cung cấp thông tin cần thiết
+	7.Khách hàng xác nhận
+	8.Kết thúc
+
+I.2 Đặt tại chỗ
+	1.Nhân viên đăng nhập vào App (Tài khoản loại Nhân viên)
+	2.Nhân viên chọn tính năng đặt bàn
+	3.App show bàn trống
+	4.Nhân viên show khách hàng bàn trống
+	5.Khách hàng chọn bàn
+	6.Khách hàng cung cấp thông tin cần thiết
+	7.Nhân viên xác nhận
+	8.Kết thúc
+
+II Đặt món
+	1.Nhân viên đăng nhập vào App (Tài khoản loại Nhân viên)
+	2.Nhân viên chọn bàn cần đặt món
+	3.Nhân viên chọn món (sau khi hỏi khách hàng)
+	4.Nhân viên xác nhận
+	5.Kết thúc
+
+III Trả bàn
+	1.Nhân viên đăng nhập vào App (Tài khoản loại Nhân viên)
+	2.Nhân viên chọn tính năng trả bàn
+	3.App show các bàn đang sử dung
+	4.Nhân viên chọn bàn cần trả
+	5.Nhân viên thực hiện nghiệp vụ IV - thanh toán
+	6.Nhân viên xác nhận
+	7.Kết thúc
+
+IV Thanh toán
+	1.Nhân viên yêu cầu khách hàng thanh toán
+	2.Khách hàng thanh toán
+	3.Nhân viên xác nhận thanh toán
+	4.Kết thúc
+
+V.1 Xem danh sách nguyên liệu hiện có
+
+V.2 Mua nguyên liệu
+
+V.3 Xác nhận đơn nhập nguyên liệu
+
+VI.1 Hiển thị món cần làm (cho đầu bếp)
+	1.App luôn luôn hiển thị món cần làm
+
+VI.2 Tổng kết món/nguyên liệu theo ngày/tuần/tháng
+	1.Món/ nguyên liệu sẽ tự động được thêm vào danh sách tổng kết khi nhân viên hoàn 	thành nghiệp vụ đặt món.
+
+VII Dự đoán nguyên liệu sẽ cần theo ngày (AI)
+	1.AI sẽ dựa trên dữ liệu (từ tính năng VI.2) theo các tuần trước đó để dự đoán 	nguyên liệu sẽ cần cho tuần hiện tại/tiếp theo
+VIII 

@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="Buffet_Restaurant" Class="Buffet_Restaurant_ManagementDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=LAPTOP-D4VU0TJB\SQLEXPRESS;Initial Catalog=Buffet_Restaurant;Integrated Security=True" SettingsObjectName="DAL_RestaurantManagement.Properties.Settings" SettingsPropertyName="Buffet_RestaurantConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.[_Table]" Member="_Tables">
+    <Type Name="_Table">
+      <Column Name="id_table" Type="System.String" DbType="VarChar(11) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="noseats" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="[_status]" Member="_status" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="_Table_Receipt_detail" Member="Receipt_details" ThisKey="id_table" OtherKey="id_table" Type="Receipt_detail" />
+      <Association Name="_Table_Reservation_detail" Member="Reservation_details" ThisKey="id_table" OtherKey="id_table" Type="Reservation_detail" />
+      <Association Name="_Table_Table_detail" Member="Table_details" ThisKey="id_table" OtherKey="id_table" Type="Table_detail" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Tag" Member="Tags">
+    <Type Name="Tag">
+      <Column Name="id_tag" Type="System.String" DbType="VarChar(11) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="[_name]" Member="_name" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Association Name="Tag_Table_detail" Member="Table_details" ThisKey="id_tag" OtherKey="id_tag" Type="Table_detail" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Customer" Member="Customers">
+    <Type Name="Customer">
+      <Column Name="phone_number" Type="System.String" DbType="NVarChar(30) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="fname" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="email" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Association Name="Customer_Receipt" Member="Receipts" ThisKey="phone_number" OtherKey="phone_number" Type="Receipt" />
+      <Association Name="Customer_Reservation" Member="Reservations" ThisKey="phone_number" OtherKey="phone_number" Type="Reservation" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Daily_revenue_report" Member="Daily_revenue_reports">
+    <Type Name="Daily_revenue_report">
+      <Column Name="id_drr" Type="System.String" DbType="VarChar(11) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="creation_date" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="total_money" Type="System.Double" DbType="Float NOT NULL" CanBeNull="false" />
+      <Column Name="total_number_of_receipt" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="total_number_of_customer" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Dish" Member="Dishes">
+    <Type Name="Dish">
+      <Column Name="id_dish" Type="System.String" DbType="VarChar(11) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="[_name]" Member="_name" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="[_image1]" Member="_image1" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="[_image2]" Member="_image2" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="price" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Association Name="Dish_Menu_detail" Member="Menu_details" ThisKey="id_dish" OtherKey="id_dish" Type="Menu_detail" />
+      <Association Name="Dish_Side_dishe" Member="Side_dishes" ThisKey="id_dish" OtherKey="id_dish" Type="Side_dishes" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Employee" Member="Employees">
+    <Type Name="Employee">
+      <Column Name="id_employee" Type="System.String" DbType="VarChar(11) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="fname" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="[_address]" Member="_address" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="phone_number" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="dob" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="[_role]" Member="_role" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="[_password]" Member="_password" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="Employee_Receipt" Member="Receipts" ThisKey="id_employee" OtherKey="id_employee" Type="Receipt" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Menu" Member="Menus">
+    <Type Name="Menu">
+      <Column Name="id_menu" Type="System.String" DbType="VarChar(11) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="[_name]" Member="_name" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="[_description]" Member="_description" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="price" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="[_image]" Member="_image" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" UpdateCheck="Never" />
+      <Association Name="Menu_Menu_detail" Member="Menu_details" ThisKey="id_menu" OtherKey="id_menu" Type="Menu_detail" />
+      <Association Name="Menu_Receipt" Member="Receipts" ThisKey="id_menu" OtherKey="id_menu" Type="Receipt" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Menu_details" Member="Menu_details">
+    <Type Name="Menu_detail">
+      <Column Name="id_menu" Type="System.String" DbType="VarChar(11) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="id_dish" Type="System.String" DbType="VarChar(11) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Association Name="Dish_Menu_detail" Member="Dish" ThisKey="id_dish" OtherKey="id_dish" Type="Dish" IsForeignKey="true" />
+      <Association Name="Menu_Menu_detail" Member="Menu" ThisKey="id_menu" OtherKey="id_menu" Type="Menu" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Receipt" Member="Receipts">
+    <Type Name="Receipt">
+      <Column Name="id_receipt" Type="System.String" DbType="VarChar(11) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="phone_number" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="id_employee" Type="System.String" DbType="VarChar(11)" CanBeNull="true" />
+      <Column Name="id_menu" Type="System.String" DbType="VarChar(11)" CanBeNull="true" />
+      <Column Name="[_datetime]" Member="_datetime" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="total" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="payment" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="nopeople" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="Receipt_Receipt_detail" Member="Receipt_details" ThisKey="id_receipt" OtherKey="id_receipt" Type="Receipt_detail" />
+      <Association Name="Receipt_Side_dishe" Member="Side_dishes" ThisKey="id_receipt" OtherKey="id_receipt" Type="Side_dishes" />
+      <Association Name="Customer_Receipt" Member="Customer" ThisKey="phone_number" OtherKey="phone_number" Type="Customer" IsForeignKey="true" />
+      <Association Name="Employee_Receipt" Member="Employee" ThisKey="id_employee" OtherKey="id_employee" Type="Employee" IsForeignKey="true" />
+      <Association Name="Menu_Receipt" Member="Menu" ThisKey="id_menu" OtherKey="id_menu" Type="Menu" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Receipt_details" Member="Receipt_details">
+    <Type Name="Receipt_detail">
+      <Column Name="id_receipt" Type="System.String" DbType="VarChar(11) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="id_table" Type="System.String" DbType="VarChar(11) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Association Name="Receipt_Receipt_detail" Member="Receipt" ThisKey="id_receipt" OtherKey="id_receipt" Type="Receipt" IsForeignKey="true" />
+      <Association Name="_Table_Receipt_detail" Member="_Table" ThisKey="id_table" OtherKey="id_table" Type="_Table" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Reservation" Member="Reservations">
+    <Type Name="Reservation">
+      <Column Name="id_reservation" Type="System.String" DbType="VarChar(11) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="phone_number" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="nopeople" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="[_description]" Member="_description" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="checkIn_datetime" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="sent_date" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="[_status]" Member="_status" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Association Name="Reservation_Reservation_detail" Member="Reservation_details" ThisKey="id_reservation" OtherKey="id_reservation" Type="Reservation_detail" />
+      <Association Name="Customer_Reservation" Member="Customer" ThisKey="phone_number" OtherKey="phone_number" Type="Customer" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Reservation_details" Member="Reservation_details">
+    <Type Name="Reservation_detail">
+      <Column Name="id_reservation" Type="System.String" DbType="VarChar(11) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="id_table" Type="System.String" DbType="VarChar(11) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Association Name="Reservation_Reservation_detail" Member="Reservation" ThisKey="id_reservation" OtherKey="id_reservation" Type="Reservation" IsForeignKey="true" />
+      <Association Name="_Table_Reservation_detail" Member="_Table" ThisKey="id_table" OtherKey="id_table" Type="_Table" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Side_dishes" Member="Side_dishes">
+    <Type Name="Side_dishes">
+      <Column Name="id_receipt" Type="System.String" DbType="VarChar(11) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="id_dish" Type="System.String" DbType="VarChar(11) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="number" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="Receipt_Side_dishe" Member="Receipt" ThisKey="id_receipt" OtherKey="id_receipt" Type="Receipt" IsForeignKey="true" />
+      <Association Name="Dish_Side_dishe" Member="Dish" ThisKey="id_dish" OtherKey="id_dish" Type="Dish" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Table_details" Member="Table_details">
+    <Type Name="Table_detail">
+      <Column Name="id_table" Type="System.String" DbType="VarChar(11) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="id_tag" Type="System.String" DbType="VarChar(11) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Association Name="_Table_Table_detail" Member="_Table" ThisKey="id_table" OtherKey="id_table" Type="_Table" IsForeignKey="true" />
+      <Association Name="Tag_Table_detail" Member="Tag" ThisKey="id_tag" OtherKey="id_tag" Type="Tag" IsForeignKey="true" />
+    </Type>
+  </Table>
+</Database>
